@@ -16,7 +16,7 @@ apps/
 package.json           Workspace scripts
 ```
 
-Requirements: Node.js 20 or newer. From the repository root, run `npm install`, then `npm run dev`. The React app is served at `http://localhost:5173` and the NestJS API at `http://localhost:3000/api`. The API provides `GET /api/health`, `GET /api/funding/summary`, `GET /api/funding`, `GET /api/funding/:id`, and `GET /api/verification`. Run `npm test` for the verification rule tests and `npm run build` to build both apps.
+Requirements: Node.js 20 or newer and pnpm 12. From the repository root, run `pnpm install`, then `pnpm dev`. The React app is served at `http://localhost:5173` and the NestJS API at `http://localhost:3000/api`. The NestJS API is also available on its own with `pnpm dev:api`. It provides `GET /api/health`, `GET /api/funding/summary`, `GET /api/funding`, `GET /api/funding/:id`, and `GET /api/verification`. Run `pnpm test` for the verification rule tests and `pnpm build` to build both apps.
 
 All seeded records are synthetic examples. The current prototype is read-only and in-memory; it does not authenticate users, persist records, upload documents, or connect to official government data. Verification results are limited deterministic comparisons and require human review; they are not audit findings or allegations.
 

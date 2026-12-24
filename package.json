@@ -1,14 +1,13 @@
 {
   "name": "dira",
   "private": true,
-  "workspaces": [
-    "apps/api",
-    "apps/web"
-  ],
+  "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "dev": "concurrently \"npm run start:dev --workspace @dira/api\" \"npm run dev --workspace @dira/web\"",
-    "build": "npm run build --workspace @dira/api && npm run build --workspace @dira/web",
-    "test": "npm run test --workspace @dira/api"
+    "dev": "concurrently \"pnpm --filter @dira/api start:dev\" \"pnpm --filter @dira/web dev\"",
+    "dev:api": "pnpm --filter @dira/api start:dev",
+    "build": "pnpm --filter @dira/api build && pnpm --filter @dira/web build",
+    "build:api": "pnpm --filter @dira/api build",
+    "test": "pnpm --filter @dira/api test"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
